@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Audit SPF, DKIM, DMARC, MX, MTA-STS, TLS-RPT, BIMI and CAA records with plain-English fixes.">
+  <title>MailAuth Auditor — Email Authentication & Deliverability Checker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="MailAuth Auditor home">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span>MailAuth Auditor</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#checks">Checks</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/abidn1937-creator/email-auth-auditor" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source email authentication audit</p>
+        <h1>Find why your domain email is not trusted.</h1>
+        <p class="lead">Check SPF, DKIM, DMARC, MX, MTA-STS, TLS-RPT, BIMI and CAA in one report — with exact DNS fixes in plain English.</p>
+        <ul class="trust-list">
+          <li>No account</li>
+          <li>No test email sent</li>
+          <li>Self-hostable</li>
+          <li>CLI + GitHub Action</li>
+        </ul>
+      </div>
+
+      <form id="audit-form" class="audit-card">
+        <label for="domain">Domain</label>
+        <div class="domain-row">
+          <input id="domain" name="domain" type="text" inputmode="url" autocomplete="url"
+                 placeholder="example.com" required aria-describedby="domain-help">
+          <button id="audit-button" type="submit">Audit domain</button>
+        </div>
+        <p id="domain-help" class="help">Enter a domain, website URL or email address. We check public DNS only.</p>
+
+        <label for="selectors">DKIM selectors <span class="optional">optional</span></label>
+        <input id="selectors" name="selectors" type="text" placeholder="google, selector1, mail">
+        <p class="help">DKIM selectors cannot be listed from DNS. Add yours if your provider uses a custom selector.</p>
+
+        <div class="examples" aria-label="Example domains">
+          <span>Try:</span>
+          <button type="button" data-example="google.com">google.com</button>
+          <button type="button" data-example="github.com">github.com</button>
+          <button type="button" data-example="example.com">example.com</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="results" class="results" hidden aria-labelledby="results-title">
+      <div class="results-header">
+        <div>
+          <p class="eyebrow">Audit report</p>
+          <h2 id="results-title">Results</h2>
+          <p id="results-meta" class="muted"></p>
+        </div>
+        <div class="score-box" aria-label="Overall score">
+          <div id="score-ring" class="score-ring"><span id="score-value">0</span></div>
+          <div>
+            <strong id="score-grade">Grade —</strong>
+            <p id="score-counts" class="muted"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="download-json">Download JSON</button>
+        <button type="button" id="copy-summary">Copy summary</button>
+        <button type="button" id="copy-share">Copy share link</button>
+        <button type="button" id="print-report">Print / save PDF</button>
+      </div>
+
+      <div id="section-grid" class="section-grid"></div>
+
+      <div class="findings-header">
+        <h3>Findings and fixes</h3>
+        <div class="filters" role="group" aria-label="Filter findings">
+          <button type="button" data-filter="all" class="active">All</button>
+          <button type="button" data-filter="critical">Critical</button>
+          <button type="button" data-filter="warning">Warnings</button>
+          <button type="button" data-filter="info">Info</button>
+          <button type="button" data-filter="pass">Pass</button>
+        </div>
+      </div>
+      <div id="findings" class="findings"></div>
+      <div id="limitations" class="limitations"></div>
+    </section>
+
+    <section id="recent" class="recent" hidden>
+      <h2>Recent audits on this device</h2>
+      <div id="recent-list" class="recent-list"></div>
+    </section>
+
+    <section id="checks" class="content-section">
+      <p class="eyebrow">What is checked</p>
+      <h2>Eight checks that decide whether receivers trust your mail</h2>
+      <div class="check-grid">
+        <article><h3>SPF</h3><p>Authorized senders, duplicate records, lookup limit and unsafe +all policies.</p></article>
+        <article><h3>DKIM</h3><p>Published signing keys, revoked keys, testing mode and weak key sizes.</p></article>
+        <article><h3>DMARC</h3><p>Policy strength, reporting, percentage rollout and alignment settings.</p></article>
+        <article><h3>MX</h3><p>Receiving servers, duplicates, null MX, CNAME hosts and missing addresses.</p></article>
+        <article><h3>MTA-STS</h3><p>TLS policy discovery, enforcement mode and MX coverage.</p></article>
+        <article><h3>TLS-RPT</h3><p>SMTP TLS failure reporting configuration.</p></article>
+        <article><h3>BIMI</h3><p>Brand logo record and DMARC enforcement readiness.</p></article>
+        <article><h3>CAA</h3><p>Certificate authority restrictions for the domain.</p></article>
+      </div>
+    </section>
+
+    <section id="how" class="content-section split">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Public DNS in. Actionable report out.</h2>
+        <p>The auditor reads public DNS records and the public MTA-STS policy. It does not need your mailbox password, does not send email, and does not claim to guarantee inbox placement.</p>
+      </div>
+      <ol class="steps">
+        <li><strong>Enter a domain.</strong><span>Optionally add DKIM selectors.</span></li>
+        <li><strong>Review severity.</strong><span>Critical issues first, optional improvements last.</span></li>
+        <li><strong>Copy the DNS fix.</strong><span>Apply it at your DNS provider, then re-audit.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>MailAuth Auditor is open source under the MIT License.</p>
+    <p>DNS configuration is only one part of deliverability. Content, reputation, engagement and list quality also matter.</p>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

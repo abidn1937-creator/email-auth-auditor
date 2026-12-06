@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">MailAuth Auditor demo report</title>
+  <desc id="desc">A sample domain audit showing an overall score and SPF, DKIM, DMARC and MX checks.</desc>
+  <rect width="1200" height="675" fill="#f6f8fb"/>
+  <rect x="56" y="48" width="1088" height="579" rx="28" fill="#ffffff" stroke="#dbe4ef"/>
+  <circle cx="104" cy="104" r="24" fill="#1457d9"/>
+  <path d="M92 104l8 8 16-18" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="144" y="112" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#14213d">MailAuth Auditor</text>
+  <text x="88" y="190" font-family="Arial, sans-serif" font-size="42" font-weight="800" fill="#14213d">example.com</text>
+  <text x="88" y="226" font-family="Arial, sans-serif" font-size="20" fill="#5b6b82">SPF · DKIM · DMARC · MX · MTA-STS · TLS-RPT · BIMI · CAA</text>
+  <circle cx="970" cy="188" r="74" fill="none" stroke="#e7edf5" stroke-width="18"/>
+  <circle cx="970" cy="188" r="74" fill="none" stroke="#1457d9" stroke-width="18" stroke-linecap="round" stroke-dasharray="432 465" transform="rotate(-90 970 188)"/>
+  <text x="970" y="202" text-anchor="middle" font-family="Arial, sans-serif" font-size="46" font-weight="800" fill="#14213d">93</text>
+  <text x="970" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#087f5b">Grade A</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="88" y="292" width="238" height="132" rx="18" fill="#fbfdff" stroke="#dbe4ef"/>
+    <text x="112" y="332" font-size="22" font-weight="700" fill="#14213d">SPF</text>
+    <text x="112" y="382" font-size="38" font-weight="800" fill="#087f5b">20/20</text>
+    <rect x="350" y="292" width="238" height="132" rx="18" fill="#fbfdff" stroke="#dbe4ef"/>
+    <text x="374" y="332" font-size="22" font-weight="700" fill="#14213d">DKIM</text>
+    <text x="374" y="382" font-size="38" font-weight="800" fill="#087f5b">20/20</text>
+    <rect x="612" y="292" width="238" height="132" rx="18" fill="#fbfdff" stroke="#dbe4ef"/>
+    <text x="636" y="332" font-size="22" font-weight="700" fill="#14213d">DMARC</text>
+    <text x="636" y="382" font-size="38" font-weight="800" fill="#087f5b">25/25</text>
+    <rect x="874" y="292" width="238" height="132" rx="18" fill="#fbfdff" stroke="#dbe4ef"/>
+    <text x="898" y="332" font-size="22" font-weight="700" fill="#14213d">MX</text>
+    <text x="898" y="382" font-size="38" font-weight="800" fill="#087f5b">15/15</text>
+  </g>
+  <rect x="88" y="468" width="1024" height="104" rx="18" fill="#eaf7f0" stroke="#b7e4c7"/>
+  <text x="116" y="512" font-family="Arial, sans-serif" font-size="24" font-weight="800" fill="#087f5b">DMARC enforcement is enabled</text>
+  <text x="116" y="546" font-family="Arial, sans-serif" font-size="20" fill="#334155">Plain-English findings with exact DNS fixes. Demo data shown.</text>
+</svg>

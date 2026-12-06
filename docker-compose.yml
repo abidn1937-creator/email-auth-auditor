@@ -1,0 +1,11 @@
+services:
+  email-auth-auditor:
+    build: .
+    container_name: email-auth-auditor
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      RATE_LIMIT_MAX: "60"

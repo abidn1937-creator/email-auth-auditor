@@ -1,0 +1,29 @@
+name: Bug report
+description: Report an incorrect audit result or broken feature
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the domain or redacted DNS record, expected result and actual result.
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did you run it?
+      options:
+        - Web app
+        - CLI
+        - Docker
+        - GitHub Action
+        - API
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Version, Node.js version and operating system if relevant.

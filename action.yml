@@ -1,0 +1,41 @@
+name: MailAuth Auditor
+description: Audit SPF, DKIM, DMARC, MX, MTA-STS, TLS-RPT, BIMI and CAA records for a domain.
+author: abidn1937-creator
+
+inputs:
+  domain:
+    description: Domain to audit, for example example.com
+    required: true
+  selectors:
+    description: Comma-separated DKIM selectors to check
+    required: false
+    default: ""
+  min-score:
+    description: Minimum passing score from 0 to 100
+    required: false
+    default: "70"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+
+    - name: Run email authentication audit
+      shell: bash
+      env:
+        AUDIT_DOMAIN: ${{ inputs.domain }}
+        AUDIT_SELECTORS: ${{ inputs.selectors }}
+        AUDIT_MIN_SCORE: ${{ inputs.min-score }}
+      run: |
+        args=("$AUDIT_DOMAIN" --min-score "$AUDIT_MIN_SCORE")
+        if [ -n "$AUDIT_SELECTORS" ]; then
+          args+=(--selector "$AUDIT_SELECTORS")
+        fi
+        node "$GITHUB_ACTION_PATH/src/cli.js" "${args[@]}"
+
+branding:
+  icon: mail
+  color: blue

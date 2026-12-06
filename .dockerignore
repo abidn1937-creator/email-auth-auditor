@@ -1,0 +1,9 @@
+.git
+.github
+node_modules
+coverage
+*.log
+docs
+test
+README.md
+CHANGELOG.md
